@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Анализ расходов · Финансовый журнал</title><link rel="stylesheet" href="{{ url_for('static', filename='plain.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='analytics-journal.css') }}"><script defer src="{{ url_for('static', filename='analytics.js') }}"></script></head>
+<body>
+{% include '_journal_header.html' %}
+<nav class="page-nav" aria-label="На странице анализа"><a href="#compare">Сравнение</a><a href="#anomalies">Необычные операции</a><a href="#forecast">Проверка прогноза</a><a href="#import">Импорт CSV</a><a href="{{ url_for('index') }}#transactions-title">К операциям журнала</a></nav>
+<main class="analysis">
+<section class="analysis-controls" aria-labelledby="analysis-title">
+<h2 id="analysis-title">Анализ расходов</h2>
+<form id="analytics-filters" class="filters"><label>С даты <input name="from" type="date"></label><label>По дату <input name="to" type="date"></label><label>Базовый месяц <input name="base" type="month"></label><label>Месяц сравнения <input name="comparison" type="month"></label><div class="actions"><button type="submit">Рассчитать</button><button type="reset" class="plain">Сбросить</button></div></form>
+<div class="actions"><button id="analysis-export" type="button" class="plain" disabled>Скачать Excel</button></div>
+<p class="hint">Без дат учитывается весь журнал. Без выбранных месяцев сравниваются последние два доступных закрытых месяца. Excel содержит все разделы по применённым условиям.</p>
+<p id="analysis-status" class="notice" role="status">Загрузка…</p>
+</section>
+<section id="compare" aria-labelledby="compare-title"><h3 id="compare-title">Почему изменились расходы</h3><p id="comparison-summary" class="summary"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Вклад категорий в изменение расходов"><table><thead><tr><th scope="col">Категория</th><th scope="col">Базовый, ₽</th><th scope="col">Сравнение, ₽</th><th scope="col">Изменение, ₽</th><th scope="col">Покупок, было → стало</th><th scope="col">Эффект числа покупок, ₽</th><th scope="col">Эффект среднего чека, ₽</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+<p class="hint">Два эффекта вместе дают изменение суммы. Эффект среднего чека отражает и цены, и состав покупок — по выписке их нельзя разделить.</p>
+<div id="spend-chart" class="chart" tabindex="0" role="region" aria-label="График расходов" hidden></div>
+<details><summary>Итоги по всем месяцам</summary><div class="scroll" tabindex="0" role="region" aria-label="Итоги по месяцам"><table><thead><tr><th scope="col">Месяц</th><th scope="col">Доходы, ₽</th><th scope="col">Расходы, ₽</th><th scope="col">Операции</th></tr></thead><tbody id="month-rows"></tbody></table></div></details></section>
+<section id="anomalies" aria-labelledby="anomalies-title"><h3 id="anomalies-title">Необычные операции</h3>
+<p id="anomaly-help">Расход отмечается, если его сумма меньше нижнего или больше верхнего порога. Пороги свои для каждой категории, где за выбранный период есть не менее 8 расходов. Отметка не означает ошибку: операция остаётся в журнале.</p>
+<details class="threshold-help"><summary>Как считаются пороги</summary>
+<p>Суммы расходов в категории сортируются. Q1 и Q3 отмечают края средней половины сумм, а IQR — расстояние между этими краями (Q3 − Q1). Нижний порог — Q1 − 1,5 × IQR, верхний — Q3 + 1,5 × IQR.</p>
+<p>Например, при Q1 = 500 ₽ и Q3 = 900 ₽ пороги составят −100 ₽ и 1 500 ₽. Расход в 1 800 ₽ будет отмечен, а ровно в 1 500 ₽ — нет.</p>
+</details>
+<p id="anomaly-summary" class="summary"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Список необычных операций"><table aria-describedby="anomaly-help"><thead><tr><th scope="col">Дата / ID</th><th scope="col">Категория</th><th scope="col">Сумма, ₽</th><th scope="col">Пороги необычной суммы, ₽</th><th scope="col">Расходов в категории</th><th scope="col">Комментарий</th></tr></thead><tbody id="anomaly-rows"></tbody></table></div></section>
+<section id="forecast" aria-labelledby="forecast-title"><h3 id="forecast-title">Проверка прогноза на прошлых месяцах</h3><p id="forecast-summary" class="summary"></p><p class="hint">На каждом шаге модель видит только более ранние месяцы. MAE — средняя абсолютная ошибка в рублях: меньше значит точнее на проверенных периодах.</p><div class="scroll"><table><thead><tr><th scope="col">Метод</th><th scope="col">MAE, ₽</th></tr></thead><tbody id="forecast-rows"></tbody></table></div>
+<p id="validation-periods" class="hint"></p></section>
+<section id="import" aria-labelledby="import-title"><h3 id="import-title">Импорт CSV</h3><p>Формат: <code>date;amount;kind;category;note</code>. Дата — ГГГГ-ММ-ДД, тип — <code>income</code>, <code>expense</code> или <code>transfer</code>. Переводы не входят в доходы и расходы.</p><p><a download="finance-example.csv" href="{{ url_for('static', filename='finance-example.csv') }}">Скачать пример CSV</a></p>
+<form id="import-form" class="filters"><label>Файл CSV (UTF-8)<input id="statement-file" type="file" accept=".csv,text/csv" required></label><div class="actions"><button id="import-preview" class="plain" type="submit">Проверить строки</button><button id="import-commit" type="button" disabled>Импортировать готовые</button></div></form>
+<p id="import-status" class="notice" role="status">До подтверждения операции не записываются.</p><div class="scroll" tabindex="0" role="region" aria-label="Проверка строк файла перед импортом"><table><thead><tr><th scope="col">Строка</th><th scope="col">Статус</th><th scope="col">Дата</th><th scope="col">Сумма</th><th scope="col">Категория</th><th scope="col">Пояснение</th></tr></thead><tbody id="import-rows"></tbody></table></div></section>
+</main><noscript>Для расчётов включите JavaScript.</noscript></body></html>

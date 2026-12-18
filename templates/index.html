@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Финансовый журнал</title><link rel="stylesheet" href="{{ url_for('static', filename='plain.css') }}"><script defer src="{{ url_for('static', filename='site.js') }}"></script></head>
+<body>{% include '_journal_header.html' %}
+<nav class="page-nav" aria-label="На странице журнала"><a href="#transactions-title">Операции</a><a href="#categories-title">Категории</a><a href="#exchange-title">Запросы к API</a></nav>
+<main class="wrap layout"><div class="work">
+<p id="message" role="status" class="notice">Подключение к API…</p>
+<section class="sheet" aria-labelledby="transactions-title"><h2 id="transactions-title">Операции</h2>
+<form id="transaction-form" class="fields"><label>Тип<select name="kind"><option value="expense">Расход</option><option value="income">Доход</option></select></label><label>Сумма, ₽<input name="amount" inputmode="decimal" maxlength="13" placeholder="0,00" required></label><label>Дата<input name="date" type="date" required></label><label>Категория<select name="category_id" required></select></label><label class="span">Комментарий<input name="note" maxlength="240" placeholder="Необязательно"></label><div class="actions span"><button type="submit" id="transaction-save">Добавить операцию</button><button type="button" class="plain" id="transaction-cancel" hidden>Отмена</button></div></form>
+<form id="filters" class="filters"><label>С даты<input name="from" type="date"></label><label>По дату<input name="to" type="date"></label><label>Тип<select name="kind"><option value="">Все</option><option value="expense">Расход</option><option value="income">Доход</option></select></label><label>Категория<select name="category_id"></select></label><div class="actions"><button class="plain" type="submit">Найти</button><button class="plain" type="reset">Сбросить</button></div></form>
+<p><button id="download-excel" type="button">Скачать Excel</button> <small>По фильтрам выше. Без фильтров — все операции.</small></p>
+<div class="scroll"><table><thead><tr><th>Дата / №</th><th>Категория / комментарий</th><th>Сумма</th><th>Действия</th></tr></thead><tbody id="transactions"></tbody></table></div>
+<div class="actions pager"><button id="prev" class="plain" disabled>Назад</button><span id="page">Стр. 1</span><button id="next" class="plain" disabled>Вперёд</button></div>
+</section>
+<section class="sheet" aria-labelledby="categories-title"><h2 id="categories-title">Категории</h2>
+<form id="category-form" class="fields"><label>Название<input name="name" maxlength="80" required placeholder="Например, Продукты"></label><label>Тип<select name="kind"><option value="expense">Расход</option><option value="income">Доход</option></select></label><div class="actions span"><button type="submit" id="category-save">Создать категорию</button><button type="button" class="plain" id="category-cancel" hidden>Отмена</button></div></form>
+<div class="scroll"><table><thead><tr><th>Категория</th><th>Тип</th><th>Действия</th></tr></thead><tbody id="categories"></tbody></table></div>
+</section></div>
+<aside id="exchange" aria-labelledby="exchange-title"><h2 id="exchange-title">Запросы к API</h2>
+<label class="history">История запросов<select id="history" disabled><option>Пока нет запросов</option></select></label>
+<div class="exchange-meta"><strong id="method">—</strong><span id="http-status" aria-live="polite">Нет ответа</span></div>
+<p class="api-url" id="request-url">—</p><div class="code-block"><h3>Тело запроса</h3><pre id="request-body" tabindex="0">—</pre></div><div class="code-block"><h3>Ответ сервера</h3><pre id="response-body" tabindex="0">—</pre></div></aside>
+</main><noscript>Для работы с журналом включите JavaScript.</noscript></body></html>

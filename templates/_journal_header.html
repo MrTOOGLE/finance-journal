@@ -1,0 +1,16 @@
+<header class="journal-header">
+  <div>
+    <h1>Финансовый журнал</h1>
+    <p>Учебная база. Данные для демонстрации вымышлены.</p>
+  </div>
+  {% if session.get('authorized') %}
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
+    <button type="submit" class="plain">Выйти</button>
+  </form>
+  {% endif %}
+</header>
+<nav class="journal-nav" aria-label="Разделы">
+  <a href="{{ url_for('index') }}"{% if request.endpoint == 'index' %} aria-current="page"{% endif %}>Журнал</a>
+  <a href="{{ url_for('analytics_page') }}"{% if request.endpoint == 'analytics_page' %} aria-current="page"{% endif %}>Анализ расходов и импорт CSV</a>
+</nav>

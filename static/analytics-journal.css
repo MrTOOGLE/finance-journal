@@ -1,0 +1,32 @@
+.analysis { max-width: 75rem; padding-bottom: 2rem; }
+.analysis h2, .analysis h3 { margin: 0 0 .5em; }
+.analysis section { padding-block: 16px; scroll-margin-top: 8px; }
+.analysis section + section { border-top: 1px solid var(--rule); }
+.analysis p { line-height: 1.4; max-width: 78ch; }
+.analysis .filters { gap: 8px 12px; }
+.analysis .hint, .analysis .notice { color: var(--muted); }
+.analysis .notice[data-error="true"], .analysis .up { color: #8d2929; }
+.analysis .down { color: #246645; }
+.analysis .summary { font-weight: bold; }
+.analysis .scroll { padding-bottom: 2px; }
+.analysis table { font-variant-numeric: tabular-nums; }
+#compare > .scroll table, #anomalies table, #import table { min-width: 38rem; }
+#anomalies th { overflow-wrap: normal; }
+#anomalies thead th:nth-child(-n+3) { white-space: nowrap; }
+#anomalies tbody td:first-child { min-width: 7em; overflow-wrap: normal; }
+#anomalies tbody td:nth-child(2) { min-width: 7em; overflow-wrap: break-word; }
+#anomalies th:nth-child(4) { min-width: 11em; }
+#anomalies th:nth-child(5) { min-width: 7em; }
+#anomalies tbody td:last-child { min-width: 11em; }
+#compare > .scroll tbody td:not(:first-child), #anomalies tbody td:nth-child(3), #anomalies tbody td:nth-child(4), #forecast tbody td:last-child { white-space: nowrap; }
+#compare > .scroll tbody td:not(:first-child), #anomalies tbody td:nth-child(3), #forecast tbody td:last-child { text-align: right; }
+.analysis details { margin-top: 12px; }
+.analysis summary { color: var(--link); cursor: pointer; text-decoration: underline; width: fit-content; }
+.analysis details .scroll { margin-top: 8px; max-height: 19rem; }
+.analysis code { overflow-wrap: anywhere; }
+.chart { margin-block: 12px; max-width: 54rem; overflow: auto; }
+.chart svg { display: block; min-width: 33rem; width: 100%; }
+.chart-rule { stroke: var(--rule); }
+.chart-bar { fill: #477ca5; }
+.chart-tick { fill: var(--muted); font-size: 11px; }
+.chart-label { fill: var(--ink); font-size: 12px; font-weight: bold; }

@@ -1,0 +1,41 @@
+:root { color-scheme: light; --rule: #a7aeb5; --header-fill: #f0f3f6; --ink: #17212b; --muted: #465563; --link: #164c79; --surface: #fff; }
+body { margin: 16px; color: var(--ink); background: var(--surface); }
+a { color: var(--link); }
+a:visited { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.journal-header, .journal-nav, .page-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.journal-header { justify-content: space-between; }
+.journal-header h1 { margin: .4em 0 .25em; }
+.journal-header p { margin: 0 0 .65em; color: var(--muted); }
+.journal-header form { margin: 0 0 .65em; }
+.journal-nav { padding-block: 6px; border-block-end: 1px solid var(--rule); }
+.journal-nav [aria-current="page"] { color: var(--ink); font-weight: bold; text-decoration: none; }
+.page-nav { margin-block: 6px 12px; }
+.journal-nav a, .page-nav a { padding-block: 4px; }
+.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+.work, #exchange { min-width: 0; }
+#exchange { position: sticky; top: 8px; align-self: start; border: 1px solid #aaa; padding: 8px; }
+#exchange h2 { margin-top: 0; }
+form, .actions { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+form { margin: 10px 0; }
+label { display: grid; gap: 2px; min-width: 0; max-width: 100%; }
+input, select, button { box-sizing: border-box; max-width: 100%; }
+input:not([type="hidden"]), select, button { min-height: 32px; }
+button { padding: 4px 9px; color: #fff; background: var(--link); border: 1px solid var(--link); border-radius: 3px; cursor: pointer; }
+button.plain { color: var(--ink); background: var(--surface); border-color: var(--rule); }
+button:disabled { color: var(--muted); background: var(--header-fill); border-color: var(--rule); cursor: default; }
+button[hidden] { display: none; }
+.scroll { overflow: auto; }
+#transactions-title ~ .scroll { max-height: 23rem; }
+table { border-collapse: collapse; }
+th, td { padding: 4px 6px; border: 1px solid var(--rule); text-align: left; overflow-wrap: anywhere; }
+th { background: var(--header-fill); }
+.amount { white-space: nowrap; }
+.item-note { display: block; }
+.pager { margin-top: 6px; }
+.exchange-meta { margin-top: 8px; display: flex; gap: 10px; }
+.api-url, pre { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow: auto; max-height: 27vh; border: 1px solid #aaa; padding: 6px; }
+.notice[data-error=true] { font-weight: bold; }
+@media (max-width: 730px) { .layout { grid-template-columns: minmax(0, 1fr); } #exchange { position: static; } }
+@media (pointer: coarse) { input:not([type="hidden"]), select, button, .journal-nav a, .page-nav a { min-height: 44px; } .journal-nav a, .page-nav a { box-sizing: border-box; display: inline-flex; align-items: center; } }
